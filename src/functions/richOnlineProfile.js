@@ -39,6 +39,7 @@ export default function richOnlineProfile() {
     div.style.color = "rgb(45, 35, 27)";
     div.style.border = "2px solid black";
     div.style.padding = "2px";
+    div.style.fontSize = "medium";
     div.classList.add("bce-rich-textarea");
     div.textContent = OnlineProfileMode === "Description" ? OnlineProfileTextDesc : OnlineProfileTextOwnersNotes;
     processChatAugmentsForLine(div, () => false);
