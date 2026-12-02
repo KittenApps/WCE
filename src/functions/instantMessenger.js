@@ -22,6 +22,7 @@ export default function instantMessenger() {
   const container = document.createElement("div");
   container.classList.add("bce-hidden");
   container.id = "bce-instant-messenger";
+  container.style.fontSize = "medium";
   const leftContainer = document.createElement("div");
   leftContainer.id = "bce-message-left-container";
   const friendList = document.createElement("div");
