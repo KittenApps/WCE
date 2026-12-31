@@ -41,7 +41,7 @@ export default async function friendPresenceNotifications() {
         offlineFriends = lastFriends.map(f => f.MemberNumber).filter(f => !friendMemberNumbers.includes(f)),
         onlineFriends = friendMemberNumbers.filter(f => !lastFriends.some(ff => ff.MemberNumber === f));
       const inChat = fbcSettings.friendNotificationsInChat && CurrentScreen === "ChatRoom";
-      const rule = inChat && Player.GetBlindLevel() >= 3 ? BCXgetRuleState("alt_hide_friends") : null;
+      const rule = Player.GetBlindLevel() >= 3 ? BCXgetRuleState("alt_hide_friends") : null;
       const allowed = rule?.isEnforced ? (rule.customData?.allowedMembers ?? []) : null;
 
       /**
