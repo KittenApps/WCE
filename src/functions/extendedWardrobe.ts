@@ -17,10 +17,10 @@ let extendedWardrobeLoaded = false;
 function sanitizeBundles(bundleList: ItemBundle[]): ItemBundle[] {
   if (!Array.isArray(bundleList)) return bundleList;
   return bundleList.map(bundle => {
-    // eslint-disable-next-line @typescript-eslint/no-deprecated
+    // @ts-expect-error: migrating deprecated Type
     if (typeof bundle.Property?.Type === "string" && !CommonIsObject(bundle.Property?.TypeRecord)) {
       const asset = AssetGet("Female3DCG", bundle.Group, bundle.Name);
-      // eslint-disable-next-line @typescript-eslint/no-deprecated
+       // @ts-expect-error: migrating deprecated Type
       if (asset) bundle.Property.TypeRecord = ExtendedItemTypeToRecord(asset, bundle.Property.Type);
     }
     return bundle;
